@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Kheti Khazana - Financial Literacy Farming Simulation
+# https://khetikhazana.vercel.app
+
+# Sitemap location
+Sitemap: https://khetikhazana.vercel.app/sitemap.xml
+
+# Crawl-delay for respectful crawling
+Crawl-delay: 10

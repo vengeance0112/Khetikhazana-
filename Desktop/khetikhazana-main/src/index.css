@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Kheti Khazana - Farm Treasury Theme
+   All colors MUST be HSL.
+   Green = profit/good, Red = loss/risk, Yellow = caution
+*/
+
+@layer base {
+  :root {
+    /* Primary: Earthy green for farming */
+    --background: 45 30% 97%;
+    --foreground: 150 25% 15%;
+
+    --card: 45 25% 95%;
+    --card-foreground: 150 25% 15%;
+
+    --popover: 45 25% 95%;
+    --popover-foreground: 150 25% 15%;
+
+    /* Primary: Farm green */
+    --primary: 142 55% 35%;
+    --primary-foreground: 45 30% 97%;
+
+    /* Secondary: Wheat gold */
+    --secondary: 42 85% 55%;
+    --secondary-foreground: 150 25% 15%;
+
+    /* Muted: Soil brown tones */
+    --muted: 30 15% 85%;
+    --muted-foreground: 30 15% 45%;
+
+    /* Accent: Sky blue for water/monsoon */
+    --accent: 200 65% 55%;
+    --accent-foreground: 45 30% 97%;
+
+    /* Destructive: Warning red for risks */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 45 30% 97%;
+
+    /* Success: Bright green for profit */
+    --success: 142 70% 45%;
+    --success-foreground: 45 30% 97%;
+
+    /* Warning: Caution yellow */
+    --warning: 45 95% 55%;
+    --warning-foreground: 150 25% 15%;
+
+    /* Info: Sky blue */
+    --info: 200 65% 55%;
+    --info-foreground: 45 30% 97%;
+
+    --border: 30 20% 82%;
+    --input: 30 20% 82%;
+    --ring: 142 55% 35%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 45 25% 93%;
+    --sidebar-foreground: 150 25% 20%;
+    --sidebar-primary: 142 55% 35%;
+    --sidebar-primary-foreground: 45 30% 97%;
+    --sidebar-accent: 42 85% 55%;
+    --sidebar-accent-foreground: 150 25% 15%;
+    --sidebar-border: 30 20% 82%;
+    --sidebar-ring: 142 55% 35%;
+
+    /* Custom game colors */
+    --kc-gold: 42 95% 55%;
+    --crop-green: 142 60% 50%;
+    --soil-brown: 30 40% 35%;
+    --monsoon-blue: 200 70% 50%;
+    --summer-orange: 25 90% 55%;
+    --winter-gray: 210 15% 70%;
+  }
+
+  .dark {
+    --background: 150 20% 10%;
+    --foreground: 45 25% 92%;
+
+    --card: 150 18% 14%;
+    --card-foreground: 45 25% 92%;
+
+    --popover: 150 18% 14%;
+    --popover-foreground: 45 25% 92%;
+
+    --primary: 142 55% 45%;
+    --primary-foreground: 150 20% 10%;
+
+    --secondary: 42 70% 45%;
+    --secondary-foreground: 45 25% 92%;
+
+    --muted: 150 15% 20%;
+    --muted-foreground: 45 15% 65%;
+
+    --accent: 200 55% 45%;
+    --accent-foreground: 45 30% 97%;
+
+    --destructive: 0 65% 45%;
+    --destructive-foreground: 45 30% 97%;
+
+    --success: 142 65% 40%;
+    --success-foreground: 45 30% 97%;
+
+    --warning: 45 85% 50%;
+    --warning-foreground: 150 25% 15%;
+
+    --info: 200 55% 45%;
+    --info-foreground: 45 30% 97%;
+
+    --border: 150 15% 22%;
+    --input: 150 15% 22%;
+    --ring: 142 55% 45%;
+
+    --sidebar-background: 150 18% 12%;
+    --sidebar-foreground: 45 20% 90%;
+    --sidebar-primary: 142 55% 45%;
+    --sidebar-primary-foreground: 150 20% 10%;
+    --sidebar-accent: 42 70% 45%;
+    --sidebar-accent-foreground: 45 25% 92%;
+    --sidebar-border: 150 15% 22%;
+    --sidebar-ring: 142 55% 45%;
+
+    --kc-gold: 42 85% 50%;
+    --crop-green: 142 55% 45%;
+    --soil-brown: 30 30% 25%;
+    --monsoon-blue: 200 60% 45%;
+    --summer-orange: 25 80% 50%;
+    --winter-gray: 210 10% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Mobile-first: Large touch targets */
+  button, a, [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@layer utilities {
+  /* KC coin animation */
+  .kc-coin {
+    @apply inline-flex items-center gap-1 font-bold;
+    color: hsl(var(--kc-gold));
+  }
+  
+  /* Card with farm theme */
+  .farm-card {
+    @apply rounded-xl border-2 border-primary/20 bg-card p-4 shadow-md;
+  }
+  
+  /* Season indicator backgrounds */
+  .season-monsoon {
+    background: linear-gradient(135deg, hsl(var(--monsoon-blue) / 0.2), hsl(var(--crop-green) / 0.2));
+  }
+  
+  .season-winter {
+    background: linear-gradient(135deg, hsl(var(--winter-gray) / 0.2), hsl(45 30% 97% / 0.5));
+  }
+  
+  .season-summer {
+    background: linear-gradient(135deg, hsl(var(--summer-orange) / 0.2), hsl(var(--warning) / 0.2));
+  }
+  
+  .season-harvest {
+    background: linear-gradient(135deg, hsl(var(--kc-gold) / 0.3), hsl(var(--crop-green) / 0.2));
+  }
+  
+  /* Health bar colors */
+  .health-good {
+    @apply bg-success;
+  }
+  
+  .health-warning {
+    @apply bg-warning;
+  }
+  
+  .health-danger {
+    @apply bg-destructive;
+  }
+  
+  /* Touch-friendly button */
+  .touch-button {
+    @apply min-h-[48px] min-w-[48px] rounded-xl px-6 py-3 text-lg font-semibold transition-all active:scale-95;
+  }
+  
+  /* Icon navigation button */
+  .nav-icon {
+    @apply flex flex-col items-center justify-center gap-1 p-2 text-xs font-medium;
+  }
+  
+  /* Animated coin counter */
+  @keyframes coin-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  
+  .coin-animate {
+    animation: coin-bounce 0.5s ease-in-out;
+  }
+  
+  /* Level progress glow */
+  .level-glow {
+    box-shadow: 0 0 20px hsl(var(--kc-gold) / 0.4);
+  }
+  
+  /* Event card animations */
+  @keyframes event-slide-in {
+    from {
+      opacity: 0;
+      transform: translateY(-20px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  
+  .event-card {
+    animation: event-slide-in 0.3s ease-out;
+  }
+}
+
+/* Safe area for mobile devices */
+@supports (padding: max(0px)) {
+  .safe-area-inset-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  
+  .safe-area-inset-top {
+    padding-top: max(0.5rem, env(safe-area-inset-top));
+  }
+}
